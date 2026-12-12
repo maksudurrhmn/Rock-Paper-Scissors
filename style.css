@@ -1,0 +1,232 @@
+/* ==============================
+   Global Styles
+============================== */
+
+:root {
+  --primary-color: #081b31;
+  --secondary-color: #1f68bb;
+  --text-color: #081b31;
+  --white: #ffffff;
+  --user-color: #16803c;
+  --computer-color: #dc2626;
+  --border-radius: 50%;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-color);
+  background-color: #f8fafc;
+}
+
+/* ==============================
+   Header
+============================== */
+
+.title {
+  min-height: 65px;
+  padding: 15px;
+  background-color: var(--primary-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.title h1 {
+  font-size: clamp(20px, 3vmin, 30px);
+  color: var(--white);
+}
+
+.title p {
+  color: #d1d5db;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+/* ==============================
+   Game Choices
+============================== */
+
+.options {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(25px, 8vmin, 80px);
+  margin: 90px 15px 0;
+}
+
+.choice {
+  width: clamp(85px, 12vmin, 130px);
+  aspect-ratio: 1;
+  border: 0px solid var(--primary-color);
+  background-color: #f8fafc;
+  cursor: pointer;
+  overflow: visible;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.choice:hover {
+  opacity: 0.85;
+  transform: scale(1.06);
+}
+
+.choice:focus-visible,
+#new-game:focus-visible {
+  outline: 3px solid var(--secondary-color);
+  outline-offset: 5px;
+}
+
+.choice img {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--border-radius);
+  object-fit: cover;
+}
+
+.choice-name {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+/* ==============================
+   Score Board
+============================== */
+
+.score-board {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(50px, 10vw, 120px);
+  margin-top: 100px;
+  text-align: center;
+}
+
+.score p {
+  font-size: clamp(16px, 3vmin, 24px);
+  text-decoration: underline;
+}
+
+#user-score,
+#com-score {
+  font-size: clamp(35px, 5vmin, 50px);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+#user-score {
+  color: var(--user-color);
+}
+
+#com-score {
+  color: var(--computer-color);
+}
+
+#user-choice,
+#com-choice {
+  margin-top: 12px;
+  font-size: 15px;
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+#user-choice {
+  color: var(--user-color);
+}
+
+#com-choice {
+  color: var(--computer-color);
+}
+
+/* ==============================
+   Game Result
+============================== */
+
+.result-board {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 65px 15px 0;
+  text-align: center;
+}
+
+#result {
+  max-width: 90%;
+  font-size: clamp(16px, 3vmin, 22px);
+  background-color: var(--primary-color);
+  color: var(--white);
+  padding: 15px 25px;
+  border-radius: 10px;
+}
+
+/* ==============================
+   New Game Button
+============================== */
+
+.btn-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 30px 0;
+}
+
+#new-game {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: none;
+  background-color: var(--primary-color);
+  color: var(--white);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#new-game:hover {
+  background-color: var(--secondary-color);
+}
+
+/* ==============================
+   Responsive Design
+============================== */
+
+@media (max-width: 480px) {
+  .options {
+    margin-top: 75px;
+    gap: 35px;
+  }
+
+  .score-board {
+    margin-top: 85px;
+    gap: 65px;
+  }
+
+  .result-board {
+    margin-top: 55px;
+  }
+
+  .choice-name {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
