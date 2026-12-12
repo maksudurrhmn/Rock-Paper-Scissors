@@ -2,6 +2,9 @@
 
 A simple and interactive Rock Paper Scissors game built with HTML, CSS, and Vanilla JavaScript. Play against the computer, track scores, and start a new game whenever you want.
 
+## Live Demo
+[Rock-Paper-Scissor Game](https://maksudurrhmn.github.io/Rock-Paper-Scissors/)
+
 ## Features
 
 - Play Rock, Paper, and Scissors against the computer.
